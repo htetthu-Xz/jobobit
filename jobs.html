@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Jobs - JobOrbit</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="cosmic-bg"></div>
+  <div class="stars"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/logo.svg" class="logo"> Job<span>Orbit</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="jobs.html">Jobs</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="favorites.html">
+              <i class="fas fa-star"></i> Favorites <span class="fav-badge" id="favCount">0</span>
+            </a>
+          </li>
+        </ul>
+        <ul class="navbar-nav align-items-lg-center" id="authNav"></ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="hero-section" style="padding: 4rem 0 2rem;">
+    <div class="container">
+      <h1 class="hero-title text-center" style="font-size: 2.5rem;">Browse <span>Jobs</span></h1>
+      <p class="hero-tagline text-center" style="font-size: 1.1rem;">Find the perfect opportunity in your career universe</p>
+    </div>
+  </section>
+
+  <!-- Search & Filters -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="row">
+        <!-- Filter Sidebar -->
+        <div class="col-lg-3 mb-4">
+          <div class="filter-sidebar">
+            <h5><i class="fas fa-filter me-2"></i>Filter by Category</h5>
+            <div id="categoryFilters"></div>
+            <hr class="border-secondary">
+            <button class="btn btn-outline-light btn-sm w-100" id="clearFilters">
+              <i class="fas fa-times me-1"></i> Clear Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Jobs List -->
+        <div class="col-lg-9">
+          <div class="search-box mb-4">
+            <form id="jobSearchForm">
+              <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                  <label class="form-label text-secondary">Job Title or Keyword</label>
+                  <input type="text" class="form-control" id="searchTitle" placeholder="Search by title or company">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label text-secondary">Location</label>
+                  <input type="text" class="form-control" id="searchLocation" placeholder="City or Remote">
+                </div>
+                <div class="col-md-3">
+                  <button type="submit" class="btn btn-accent w-100">
+                    <i class="fas fa-search me-1"></i> Search
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <p class="results-count" id="resultsCount">Showing all jobs</p>
+          <div class="row" id="jobsContainer"></div>
+
+          <nav class="mt-4 d-flex justify-content-center">
+            <ul class="pagination" id="pagination"></ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <div class="footer-brand"><i class="fas fa-globe me-2"></i>JobOrbit</div>
+          <p>Step Into Your Career Universe. Find your dream job among thousands of opportunities.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html">Browse Jobs</a></li>
+            <li><a href="favorites.html">Favorites</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-4">
+          <h5>Categories</h5>
+          <ul class="footer-links">
+            <li><a href="jobs.html?category=Technology">Technology</a></li>
+            <li><a href="jobs.html?category=Design">Design</a></li>
+            <li><a href="jobs.html?category=Marketing">Marketing</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4 mb-4">
+          <h5>Contact Us</h5>
+          <ul class="footer-links">
+            <li><i class="fas fa-envelope me-2"></i> admin@joborbit.com</li>
+            <li><i class="fas fa-phone me-2"></i> +95 794588067</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 JobOrbit. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/jobs.js"></script>
+</body>
+</html>
